@@ -791,7 +791,7 @@ Und unter der Oberfläche lag ein Buch. Und wartete.
 - Er spezialisiert sich in seiner Abschlussprüfung neben der Metamagie und Wassermagie auf die Umwandlung in Eismagie, für das er eigens seinen Magierstab geschaffen hat.
 
 ##### Die Goldenen Jahre in [[Eichenfurt]] (36-46 Jahre)
-- Mit ca. 30 Jahren kommt er nach Eichendorf, um ihnen mit der Ernte zu helfen und verändert das Wetter. Er erhält den alten Turm und zieht dort mit [[Cataryma]] ein. 
+- Mit ca. 30 Jahren kommt er nach Eichenfurt, um ihnen mit der Ernte zu helfen und verändert das Wetter. Er erhält den alten Turm und zieht dort mit [[Cataryma]] ein. 
 - In seinen Studien erkennt er, dass er nie alles lernen kann. Seine Neugier ist zur Sucht geworden. Er beginnt, Dunkle Magie zu studieren, konkret Entropie, um ewiges Leben zu erreichen. Er wird immer besessener, obwohl es immer wieder heißt in den Schriften, dass die Kosten sehr hoch seien. 
 
 >[!dialogue2]- Streit mit Burgomeister Pedrovic
