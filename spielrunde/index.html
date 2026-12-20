@@ -144,6 +144,11 @@ th,td{font-size:13px;padding:10px 7px}th:first-child,td:first-child{min-width:12
 #sendform h2{margin-bottom:10px}
 #sendform p{font-size:15px;line-height:1.55}
 .utility .row{flex-wrap:wrap}
+
+#receive{display:block;width:100%;margin:12px 0 8px;resize:vertical;min-height:110px;background:#151515;color:#efdfc3;font:14px/1.5 "Segoe UI",sans-serif;border:1px solid #66503a;border-radius:4px;padding:8px}
+#ergebnis .intro{flex-wrap:wrap}
+#ergebnis .intro .row{flex-wrap:wrap;gap:8px}
+#linksIn[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -170,12 +175,12 @@ th,td{font-size:13px;padding:10px 7px}th:first-child,td:first-child{min-width:12
 <div class="feature"><div><div class="eyebrow">Die Werkstatt</div><h2>Vergleichsfilme</h2><p>Die längeren Vergleiche helfen beim Entscheiden. Die Sterne oben gelten jeweils für einen der 20 Stile.</p><div id="bonus"></div></div><div><video controls playsinline preload="none" id="reel"></video><p class="hint" id="reeltext"></p></div></div>
 </section>
 <section id="ergebnis" hidden>
-<div class="intro"><div><div class="eyebrow">Rabenhorst &nbsp; / &nbsp; Abstimmung</div><h1>So hat die Runde gewählt</h1></div><div class="row"><button class="quiet" id="import">Stimmzettel einlesen ↑</button><input type="file" id="files" multiple hidden accept=".json,application/json"><button class="quiet" id="bericht" title="Eine kleine HTML-Datei mit den Namen und Sternen der Runde">Ergebnis als HTML ↓</button><button class="quiet" id="csv">CSV ↓</button><a class="primary" href="#wahl">Weiter bewerten</a></div></div>
+<div class="intro"><div><div class="eyebrow">Rabenhorst &nbsp; / &nbsp; Abstimmung</div><h1>So hat die Runde gewählt</h1></div><div class="row"><button class="quiet" id="linksIn">Rücklinks einlesen</button><button class="quiet" id="import">Zettel einlesen ↑</button><input type="file" id="files" multiple hidden accept=".json,application/json"><button class="quiet" id="bericht" title="Eine kleine HTML-Datei mit den Namen und Sternen der Runde">Ergebnis als HTML ↓</button><button class="quiet" id="csv">CSV ↓</button><a class="primary" href="#wahl">Weiter bewerten</a></div></div>
 <div class="stats" id="stats"></div>
 <p id="resHint"></p><div class="row"><div class="tabs" id="views"><button data-v="0">Rangliste</button><button data-v="1">Einzelstimmen</button></div><button class="text" id="refresh">Aktualisieren ↻</button></div>
 <div id="chart"></div>
 <p class="hint">Jede abgegebene Wertung zählt einmal. Fehlende Sterne bleiben unberücksichtigt. Gleiche Mittelwerte erhalten denselben Rang. Bei wenigen Stimmen ist die Reihenfolge vorläufig.</p></section>
-<a href="Eichenfurt.html" class="village"><div><span class="eyebrow">Die Welt der Geschichte &nbsp; / &nbsp; Eichendorf</span><h2>Ein Tag in Eichenfurt</h2><p>Folge Michal, Mirena und den anderen durch das Dorf. Wechsle zwischen Karte, Verfolgerkamera und ihrem eigenen Blick.</p><span class="primary">Dorf betreten ↗</span></div></a>
+<section class="village"><div><span class="eyebrow">Die Welt der Geschichte &nbsp; / &nbsp; Eichendorf</span><h2>Ein Tag in Eichenfurt</h2><p>Folge Michal, Mirena und den anderen durch das Dorf. Wechsle zwischen Karte, Verfolgerkamera und ihrem eigenen Blick.</p><div class="row"><a class="primary" href="Eichenfurt.html">Dorf betreten ↗</a><button type="button" class="quiet" id="fly">▷ Dorfflug · 12 s</button></div></div></section><dialog id="flugview"><div class="row"><div class="eyebrow">Blender &nbsp; / &nbsp; Der Weg zum Markt</div><button id="flugclose" class="quiet">Schließen ×</button></div><video id="showflight" muted playsinline controls preload="none"></video><p class="hint">Vorschau aus Blender. Im Dorfspiel wählst du selbst die Figur und den Blickwinkel.</p></dialog>
 <details class="help"><summary>Wie funktioniert die Abstimmung?</summary><div id="how"></div>
 <p>Bewerte den gewünschten Filmstil. Jeder Stern speichert die Auswahl direkt. Mit „Lösen“ entfernst du eine einzelne Wertung. Der Name kann ein Spitzname sein. Nutzt in eurer Runde verschiedene Namen. Öffnet die Filmwahl später wieder im selben Browserprofil, damit ihr eure Stimmen wiederfindet.</p>
 <p>Die Figurenentwürfe sind mit KI-Unterstützung entstanden. Die bewegten Proben zeigen Michal als vereinfachtes 3D-Modell in 20 Ausführungen. Die Standbilder mit Mirena zeigen das gestalterische Ziel. Die Proben sind stumm.</p>
@@ -184,6 +189,7 @@ th,td{font-size:13px;padding:10px 7px}th:first-child,td:first-child{min-width:12
 <dialog id="profile"><form id="login"><div class="eyebrow">Dein Stimmzettel</div><h2>Wer stimmt ab?</h2>
 <p id="privacy"></p><label for="alias">Name oder Spitzname</label><input id="alias" maxlength="36" placeholder="Dein Name" autocomplete="off" required><p class="hint" id="loginError" role="alert"></p>
 <div id="recent"></div><div class="row"><button class="primary" id="go">Übernehmen</button><button type="button" class="quiet" id="cancel">Abbrechen</button></div></form></dialog>
+<dialog id="takeLinks"><div class="eyebrow">Für die Spielleitung</div><h2>Rücklinks sammeln</h2><p>Füge die persönlichen Links hier untereinander ein. Die Seite zeigt jeden Zettel einzeln zur Übernahme. Du kannst im gewohnten Browser bleiben, auch wenn ein Messenger Links sonst in einem eigenen Fenster öffnet.</p><textarea id="receive" rows="6" spellcheck="false" aria-label="Rücklinks der Spieler" placeholder="Ein Rücklink pro Zeile"></textarea><p class="hint" id="linknote" aria-live="polite"></p><div class="row"><button id="reviewLinks" class="primary">Zettel prüfen</button><button id="cancelLinks" class="quiet">Abbrechen</button></div></dialog>
 <dialog id="sendform"><div class="eyebrow">Persönlicher Stimmzettel</div><h2>Dein Rücklink</h2><p id="returnInfo"></p><p>Schick den Link nur der Spielleitung. Wer ihn erhält, kann deinen Namen und deine Sterne lesen. Er ist nicht verschlüsselt. Bei einer Änderung gib den neuen Link weiter.</p><input readonly type="text" id="shareurl" aria-label="Persönlicher Rücklink"><p id="copied" role="status"></p><div class="row"><button id="copyurl" class="primary">Link kopieren</button><button id="endeLink" class="quiet">Fertig</button></div></dialog>
 <dialog id="notice"><div id="msg"></div><div class="row"><button class="primary" id="okay">Schließen</button><button class="quiet" id="no">Abbrechen</button></div></dialog>
 <div id="toast" role="status"></div>
@@ -242,7 +248,7 @@ function mark(i,n){
 function status(){
  let m=me(),total=count(m);
  $('who').textContent=self||'Namen eingeben';$('progress').value=total;$('count').textContent=total+' von 20 bewertet';
- $('remaining').textContent=total===20?'Ergebnis ansehen →':'Nächste offene →';
+ $('remaining').textContent=total===20?(webvote?'Rücklink erstellen ↗':'Ergebnis ansehen →'):'Nächste offene →';
  $('saveState').textContent=waiting?'Verbindung wird geprüft …':!m?'Gib deinen Namen ein oder wähle den ersten Stern.':live?m.dirty?'Noch nicht übertragen':'In der gemeinsamen Runde gespeichert':stable?'Auf diesem Gerät gespeichert':'Nur in diesem Fenster gespeichert';
  $('storageHint').textContent=live?(m?.dirty?'Bitte Verbindung prüfen. Zur Sicherheit kannst du deinen Stimmzettel speichern.':'Die Auswertung zeigt die Namen und Sterne der Runde.'):'Am Ende den Rücklink an die Spielleitung schicken.';
  if(!stable)$('storageHint').textContent='Der Browser blockiert die Speicherung. Vor dem Schließen bitte den Stimmzettel speichern.';
@@ -265,7 +271,7 @@ function choose(i,k=side){
 }
 function front(k){side=k;refresh();let item=all('.choose')[pair[side]-1];if(item)$('roll').scrollTop=item.offsetTop-$('roll').offsetTop-$('roll').clientHeight/2}
 $('sides').onclick=swap;
-$('remaining').onclick=()=>{if(count(me())===20){location.hash='ergebnis';return}
+$('remaining').onclick=()=>{if(count(me())===20){if(webvote)$('handin').click();else location.hash='ergebnis';return}
  let n=styles.map((_,j)=>1+(pair[side]+j)%20).find(i=>!stars(i)&&!pair.includes(i));
  if(n)choose(n);else front(stars(pair[0])?1:0)
 };
@@ -307,13 +313,31 @@ function show(){
   p.querySelector('.clear').onclick=()=>mark(idx,0);
   const zoom=async()=>{if(document.fullscreenElement){await document.exitFullscreen();return}if(el.requestFullscreen){try{await el.requestFullscreen();return}catch{}}window.open(v.src,'_blank','noopener')};
   p.querySelector('.expand').onclick=zoom;
-  if(mode<2){v.currentTime=(frame+.05)/48;v.onclick=()=>{front(k);$('play').click()};v.onerror=()=>toast('Film nicht verfügbar. Bitte den ganzen Ordner entpacken.')}
+  if(mode<2){v.currentTime=(frame+.05)/48;v.onclick=()=>{front(k);$('play').click()};wiederholen(v,true)}
   else v.onclick=zoom;
  });
  refresh();store();if(again&&mode<2)play()
 }
 $('bonus').innerHTML=entries.map(e=>'<button>'+e[1]+'</button>').join('');
-function reel(n){const e=entries[n];press('#bonus button',n);$('reel').pause();$('reel').poster=media('medien/'+e[0]+'.jpg');$('reel').src=media('medien/'+e[0]+'.mp4');$('reeltext').textContent=e[2]}
+function wiederholen(clip,vergleich=false){
+ const original=clip.src;
+ clip.onerror=()=>{
+  if(!clip.isConnected)return;
+  if(!webvote){toast('Film nicht verfügbar. Bitte die Datei vollständig laden oder das ganze Paket entpacken.');return}
+  if(clip.src!==original){toast('Der Film konnte nicht geladen werden. Bitte kurz die Verbindung prüfen und die Variante erneut wählen.');return}
+  const when=vergleich?(frame+.05)/48:clip.currentTime||0;
+  if(vergleich)stop();
+  toast('Der Film wird noch einmal geladen …');
+  setTimeout(()=>{
+   if(!clip.isConnected||clip.src!==original)return;
+   const retry=new URL(original);retry.searchParams.set('erneut','1');
+   clip.src=retry.href;
+   clip.addEventListener('loadedmetadata',()=>{if(clip.src===retry.href)clip.currentTime=when},{once:true});
+   clip.load()
+  },950)
+ };
+}
+function reel(n){const e=entries[n];press('#bonus button',n);$('reel').pause();$('reel').poster=media('medien/'+e[0]+'.jpg');$('reel').src=media('medien/'+e[0]+'.mp4');wiederholen($('reel'));$('reeltext').textContent=e[2]}
 all('#bonus button').forEach((b,i)=>b.onclick=()=>{reel(i);$('reel').play().catch(()=>{})});$('reel').onplay=stop;reel(0);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 
@@ -332,8 +356,8 @@ function results(){
  const {people,rows,total}=metrics(),leaders=rows.filter(v=>v.rank===1);
  const lead=leaders.length===1?pad(leaders[0].i)+' · '+leaders[0].name:leaders.length?leaders.length+' gleichauf':'Noch offen';
  $('stats').innerHTML=[['Mitspieler',people.length],['Vergebene Wertungen',total+' / '+(20*people.length)],['Vorn nach Durchschnitt',lead]].map(([k,v])=>'<div>'+k+'<strong>'+v+'</strong></div>').join('');
- $('bericht').disabled=$('csv').disabled=!total;$('resHint').textContent=live?'Gemeinsame Stimmen der Runde. Die Ansicht aktualisiert sich automatisch.':'Lokale und eingelesene Stimmzettel in diesem Browser. Stimmen aus anderen Geräten über „Stimmzettel einlesen“ ergänzen.';
- if(webvote&&!live)$('resHint').textContent='Diese Tabelle enthält die in deinem Browser gespeicherten Stimmen. Zum Zusammenführen alle Rücklinks auf demselben Gerät im selben Browser öffnen und jeweils bestätigen. Alternativ gespeicherte Zettel einlesen.';
+ $('bericht').disabled=$('csv').disabled=!total;$('resHint').textContent=live?'Gemeinsame Stimmen der Runde. Die Ansicht aktualisiert sich automatisch.':'Lokale und eingelesene Stimmzettel in diesem Browser. Stimmen aus anderen Geräten über „Zettel einlesen“ ergänzen.';
+ if(webvote&&!live)$('resHint').textContent='Diese Tabelle enthält die in deinem Browser gespeicherten Stimmen. Zum Zusammenführen alle Rücklinks auf demselben Gerät im selben Browser öffnen und jeweils bestätigen. Alternativ die Links kopieren und über „Rücklinks einlesen“ gesammelt übernehmen.';
  press('#views button',view);
  if(!total){$('chart').innerHTML='<div class="empty"><h3>Noch keine Sterne</h3><p>Bewertet den ersten Filmstil oder ladet die gesammelten Stimmzettel ein.</p><a class="text" href="#wahl">Zur Filmwahl →</a></div>';return}
  let t='<table class="'+(view?'voters':'rank')+'"><thead><tr><th>Stil</th>'+(view?people.map(v=>'<th>'+h(v.name)+'</th>').join(''):'<th style="width:29%">Mittelwert</th>')+'<th>Ø</th><th>Stimmen</th><th>Rang</th></tr></thead><tbody>';
@@ -431,6 +455,23 @@ $('copyurl').onclick=async()=>{
  try{await navigator.clipboard.writeText($('shareurl').value);$('copied').textContent='Der Rücklink wurde kopiert.'}
  catch{$('shareurl').focus();$('shareurl').select();$('copied').textContent='Bitte den markierten Link selbst kopieren.'}
 };
+$('linksIn').onclick=()=>{
+ $('receive').value='';$('linknote').textContent='';$('takeLinks').showModal();$('receive').focus()
+};
+$('cancelLinks').onclick=()=>$('takeLinks').close();
+$('reviewLinks').onclick=async()=>{
+ if(live)return;
+ const links=$('receive').value.trim().split(/\s+/).filter(Boolean);
+ if(!links.length||links.length>60){$('linknote').textContent='Bitte 1 bis 60 Rücklinks einfügen.';return}
+ const check=links.map(s=>{
+  try{const u=new URL(s);return (u.origin==='https://jeremydays.github.io'&&u.pathname==='/Rabenhorst/spielrunde/index.html'&&!u.username&&!u.password&&!u.search)?vonLink(u.hash):null}
+  catch{return null}
+ });
+ const issue=check.findIndex(x=>!x);
+ if(issue>=0){$('linknote').textContent='Eintrag '+(issue+1)+' ist kein vollständiger Rücklink der Rabenhorst-Filmwahl. Bitte prüfe ihn.';return}
+ $('receive').value='';$('takeLinks').close();
+ for(const ballot of check)await empfange(ballot)
+};
 async function empfange(z){
  if(!z){await message('Link nicht lesbar','Bitte den vollständigen Rücklink erneut schicken lassen oder die gespeicherte JSON-Datei einlesen.');return}
  const j=records.findIndex(x=>key(x.name)===key(z.name));
@@ -456,7 +497,7 @@ function route(){
  $('wahl').hidden=isResult;$('ergebnis').hidden=!isResult;if(isResult){results();reload()}window.scrollTo(0,0)}
 function start(){
  live=document.body.dataset.live==='true'&&location.protocol!=='file:';
- restore();waiting=false;$('import').hidden=live;
+ restore();waiting=false;$('import').hidden=$('linksIn').hidden=live;
  $('how').innerHTML=live?'<p>Die eingegebenen Namen und Sterne werden auf dem gemeinsamen Server gespeichert. Nutzt pro Person dasselbe Gerät und denselben Browser für spätere Änderungen. Die Einzelstimmen sind für die Runde sichtbar.</p>':'<p>Am selben Gerät genügt „Spieler wechseln“. An mehreren Geräten speichert jeder den eigenen Stimmzettel als Datei und gibt sie an die Spielleitung. Unter „Auswertung“ lassen sich die Dateien gesammelt einlesen. Nur die dort gesammelten Stimmen erscheinen in der gemeinsamen Tabelle.</p>';
  if(webvote&&!live)$('how').innerHTML='<p>Jeder stimmt im eigenen Browser ab. Zum Schluss „Rücklink erstellen“ anklicken und den Link privat an die Spielleitung geben. Dort wird der Zettel nach Prüfung übernommen. Es gibt keine automatische Veröffentlichung der Stimmen. Die Spielleitung öffnet alle Rücklinks im selben Browserprofil und kann danach die Ergebnisdatei weitergeben.</p>';
  show();route();if(live){reload();setInterval(()=>{if(!document.hidden){if(!$('ergebnis').hidden)reload();for(const v of records)if(v.dirty)submit(v)}},10000)}
@@ -465,7 +506,7 @@ if($('fly')){
  const dialog=$('flugview'),video=$('showflight');
  $('fly').onclick=()=>{
   stop();$('reel').pause();
-  if(!video.hasAttribute('src'))video.src=media('medien/markttag.mp4');
+  if(!video.hasAttribute('src')){video.src=media('medien/markttag.mp4');wiederholen(video)}
   dialog.showModal();video.currentTime=0;video.play().catch(()=>{})
  };
  $('flugclose').onclick=()=>dialog.close();
