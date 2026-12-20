@@ -7,11 +7,31 @@
   <link rel="stylesheet" href="assets/app.css?v=mpkz09v1">
   <link rel="stylesheet" href="assets/obsidian.css?v=mpkz09v1">
   <script defer src="assets/app.js?v=mpkz09v1"></script>
+      <style id="rabenhorst-spielwahl-design">
+        .rh-mitspielen{position:absolute;left:clamp(14px,2.4vw,34px);bottom:clamp(14px,2.4vw,34px);display:flex;align-items:stretch;gap:8px;font-size:15px;z-index:3}
+        .rh-mitspielen a{display:flex;gap:.64em;align-items:center;justify-content:center;text-decoration:none;padding:14px 18px;font-weight:650;line-height:1.2;color:#fff4d8;background:#1a1816ed;border:1px solid #e8ca927a;border-radius:7px;box-shadow:0 6px 15px #1e100f33}
+        .rh-mitspielen a:first-child{color:#2c1e12;background:#f2d4a0;border-color:#ffe8bc}
+        .rh-mitspielen a:hover,.rh-mitspielen a:focus-visible{background:#ffedc8;color:#1c1813;outline:2px solid #583e28;outline-offset:2px}
+        .rh-mitspielen svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;flex-shrink:0}
+        @media(max-width:780px){
+          .rh-mitspielen{font-size:13px;gap:6px}.rh-mitspielen a{padding:12px}
+        }
+        @media(max-width:640px){
+          .dashboard-page .hero:has(.rh-mitspielen){margin-bottom:86px}
+          .rh-mitspielen{left:16px;right:16px;bottom:auto;top:calc(100% + 12px);display:grid;grid-template-columns:1fr 1fr}
+          .rh-mitspielen a{box-shadow:0 3px 8px #1e100f19;padding:12px 4px;gap:6px}
+          .rh-mitspielen .opt{display:none}
+        }
+      </style>
 </head>
 <body class="dashboard-page">
   <main>
       <section class="hero">
         <div></div>
+        <nav class="rh-mitspielen" aria-label="Rabenhorst für die Spielrunde">
+          <a href="spielrunde/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.7l2.8 5.9 6.7.9-4.9 4.7 1.2 6.6-5.8-3.1-5.8 3.1 1.2-6.6-4.9-4.7 6.7-.9z"/></svg><span>Filmwahl<span class="opt"> · 20 Stile</span></span></a>
+          <a href="spielrunde/Eichenfurt.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5l7-2 6 3 7-2v15l-7 2-6-3-7 2zM9 3v15M15 6v15"/></svg>Eichenfurt erkunden</a>
+        </nav>
         <div class="search-shell">
           <input id="site-search" type="search" placeholder="Titel oder Alias..." autocomplete="off">
           <div id="search-results" class="search-results"></div>
